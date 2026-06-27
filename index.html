@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dual Spinner Lucky Draw</title>
+  </head>
+  <body>
+    <style>
+      :root {
+  color-scheme: light;
+  --ink: #172026;
+  --muted: #617078;
+  --line: #d8e2df;
+  --paper: #fbfcfa;
+  --panel: rgba(255, 255, 255, 0.93);
+  --teal: #0d7e76;
+  --teal-dark: #075b56;
+  --coral: #e75e50;
+  --gold: #f2b631;
+  --plum: #6f5aa7;
+  --leaf: #86b957;
+  --shadow: 0 18px 48px rgba(23, 32, 38, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(242, 182, 49, 0.22), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(111, 90, 167, 0.14), transparent 28%),
+    linear-gradient(135deg, #eef8f4 0%, #fff7eb 48%, #f7f4ff 100%);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 0 13px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+button:hover {
+  border-color: #aebcb7;
+  box-shadow: 0 8px 20px rgba(23, 32, 38, 0.08);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+.primary {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #fff;
+  font-weight: 900;
+}
+
+.app-shell {
+  width: min(430px, calc(100vw - 18px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: stretch;
+  padding: 9px 0 18px;
+}
+
+.draw-panel,
+.history-panel {
+  background: var(--panel);
+  border: 1px solid rgba(216, 226, 223, 0.9);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.draw-panel,
+.history-panel {
+  padding: 14px;
+}
+
+.topbar,
+.brand-row,
+.quick-add,
+.list-header {
+  display: flex;
+  gap: 10px;
+}
+
+.topbar {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-row {
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.mark {
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: #10272b;
+  position: relative;
+  overflow: hidden;
+}
+
+.mark span {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  top: 11px;
+}
+
+.mark span:first-child {
+  left: 7px;
+  background: var(--gold);
+}
+
+.mark span:last-child {
+  right: 7px;
+  background: var(--coral);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 13ch;
+  font-size: 1.72rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 0.98rem;
+}
+
+.brand-row p {
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.status-pill {
+  flex: 0 0 auto;
+  border: 1px solid #cfd9d5;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--teal-dark);
+  font-size: 0.82rem;
+  font-weight: 900;
+  padding: 7px 10px;
+}
+
+.spinner-stage {
+  margin: 16px 0 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.spinner-card {
+  min-height: 154px;
+  border: 1px solid #cfd9d5;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.spinner-label {
+  padding: 10px;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.spinner-a .spinner-label {
+  background: var(--teal);
+}
+
+.spinner-b .spinner-label {
+  background: var(--coral);
+}
+
+.spinner-window {
+  min-height: 114px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(251, 252, 250, 0.92)),
+    repeating-linear-gradient(0deg, rgba(23, 32, 38, 0.04), rgba(23, 32, 38, 0.04) 1px, transparent 1px, transparent 34px);
+}
+
+.spinner-value {
+  max-width: 100%;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 9vw, 2.65rem);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+}
+
+.spinner-value.is-spinning {
+  color: var(--teal-dark);
+  animation: pulse 180ms linear infinite;
+}
+
+.joiner {
+  align-self: center;
+  justify-self: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #10272b;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lists-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.list-editor {
+  display: grid;
+  gap: 10px;
+}
+
+.list-header {
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+}
+
+.list-header span {
+  display: inline-block;
+  margin-top: 3px;
+  font-weight: 800;
+}
+
+.quick-add {
+  align-items: stretch;
+}
+
+input,
+textarea {
+  border: 1px solid #cfd9d5;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(13, 126, 118, 0.12);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+textarea {
+  min-height: 118px;
+  resize: vertical;
+  padding: 13px;
+  line-height: 1.5;
+}
+
+.utility-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.prize-art {
+  display: none;
+}
+
+.history-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-panel h2 {
+  margin-bottom: 12px;
+}
+
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  align-content: start;
+}
+
+li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 11px 12px;
+  overflow-wrap: anywhere;
+  font-weight: 800;
+}
+
+.history-panel button {
+  margin-top: 12px;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translateY(-2px);
+  }
+
+  100% {
+    transform: translateY(2px);
+  }
+}
+
+@media (max-width: 390px) {
+  .topbar,
+  .brand-row,
+  .quick-add {
+    display: grid;
+  }
+
+  .status-pill {
+    justify-self: start;
+  }
+
+  .controls,
+  .utility-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 860px) {
+  .app-shell {
+    width: min(920px, calc(100vw - 36px));
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 18px;
+    padding: 24px 0;
+  }
+
+  .draw-panel,
+  .history-panel {
+    padding: 20px;
+  }
+
+  .lists-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prize-art {
+    height: 190px;
+    border-radius: 8px;
+    background: #10272b;
+    position: relative;
+    overflow: hidden;
+    display: block;
+    margin-bottom: 22px;
+  }
+
+  .ring {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+  }
+
+  .ring-one {
+    width: 210px;
+    height: 210px;
+    left: -70px;
+    top: -58px;
+  }
+
+  .ring-two {
+    width: 150px;
+    height: 150px;
+    right: -34px;
+    bottom: -38px;
+  }
+
+  .ball {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    font-weight: 900;
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  .ball-a {
+    left: 56px;
+    top: 56px;
+    background: var(--gold);
+  }
+
+  .ball-b {
+    right: 56px;
+    top: 72px;
+    background: var(--coral);
+    color: #fff;
+  }
+
+  .ribbon {
+    position: absolute;
+    left: 78px;
+    right: 78px;
+    bottom: 32px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--leaf);
+  }
+}
+
+    </style>
+    <main class="app-shell">
+      <section class="draw-panel" aria-labelledby="app-title">
+        <div class="topbar">
+          <div class="brand-row">
+            <div class="mark" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </div>
+            <div>
+              <h1 id="app-title">Dual Spinner Lucky Draw</h1>
+              <p>Spin once, reveal two winners, and remove them from the next draw.</p>
+            </div>
+          </div>
+          <div class="status-pill" id="statusPill">Ready</div>
+        </div>
+
+        <div class="spinner-stage" aria-live="polite">
+          <article class="spinner-card spinner-a">
+            <div class="spinner-label">Spinner A</div>
+            <div class="spinner-window">
+              <div class="spinner-value" id="resultA">Add entries</div>
+            </div>
+          </article>
+          <div class="joiner" aria-hidden="true">+</div>
+          <article class="spinner-card spinner-b">
+            <div class="spinner-label">Spinner B</div>
+            <div class="spinner-window">
+              <div class="spinner-value" id="resultB">Add entries</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="controls" aria-label="Lucky draw controls">
+          <button class="primary" id="drawButton" type="button">Spin Lucky Draw</button>
+          <button id="resetButton" type="button">Reset</button>
+        </div>
+
+        <div class="lists-grid">
+          <section class="list-editor" aria-labelledby="list-a-title">
+            <div class="list-header">
+              <div>
+                <h2 id="list-a-title">Spinner A</h2>
+                <span id="countA">0 entries</span>
+              </div>
+              <button id="clearAButton" type="button">Clear</button>
+            </div>
+            <div class="quick-add">
+              <input id="quickAddA" type="text" autocomplete="off" placeholder="Add to Spinner A">
+              <button id="addAButton" type="button">Add</button>
+            </div>
+            <textarea id="entriesA" spellcheck="false" placeholder="One entry per line"></textarea>
+          </section>
+
+          <section class="list-editor" aria-labelledby="list-b-title">
+            <div class="list-header">
+              <div>
+                <h2 id="list-b-title">Spinner B</h2>
+                <span id="countB">0 entries</span>
+              </div>
+              <button id="clearBButton" type="button">Clear</button>
+            </div>
+            <div class="quick-add">
+              <input id="quickAddB" type="text" autocomplete="off" placeholder="Add to Spinner B">
+              <button id="addBButton" type="button">Add</button>
+            </div>
+            <textarea id="entriesB" spellcheck="false" placeholder="One entry per line"></textarea>
+          </section>
+        </div>
+
+        <div class="utility-row">
+          <button id="shuffleButton" type="button">Shuffle Both</button>
+          <button id="dedupeButton" type="button">Remove Duplicates</button>
+          <button id="sampleButton" type="button">Load Sample</button>
+          <button id="clearAllButton" type="button">Clear All</button>
+        </div>
+      </section>
+
+      <aside class="history-panel" aria-labelledby="history-title">
+        <div class="prize-art" aria-hidden="true">
+          <div class="ring ring-one"></div>
+          <div class="ring ring-two"></div>
+          <div class="ball ball-a">1</div>
+          <div class="ball ball-b">2</div>
+          <div class="ribbon"></div>
+        </div>
+        <h2 id="history-title">Draw History</h2>
+        <ol id="historyList"></ol>
+        <button id="clearHistoryButton" type="button">Clear History</button>
+      </aside>
+    </main>
+
+    <script>
+      const entriesA = document.querySelector("#entriesA");
+const entriesB = document.querySelector("#entriesB");
+const quickAddA = document.querySelector("#quickAddA");
+const quickAddB = document.querySelector("#quickAddB");
+const addAButton = document.querySelector("#addAButton");
+const addBButton = document.querySelector("#addBButton");
+const drawButton = document.querySelector("#drawButton");
+const shuffleButton = document.querySelector("#shuffleButton");
+const resetButton = document.querySelector("#resetButton");
+const clearAButton = document.querySelector("#clearAButton");
+const clearBButton = document.querySelector("#clearBButton");
+const clearAllButton = document.querySelector("#clearAllButton");
+const dedupeButton = document.querySelector("#dedupeButton");
+const sampleButton = document.querySelector("#sampleButton");
+const resultA = document.querySelector("#resultA");
+const resultB = document.querySelector("#resultB");
+const statusPill = document.querySelector("#statusPill");
+const countA = document.querySelector("#countA");
+const countB = document.querySelector("#countB");
+const historyList = document.querySelector("#historyList");
+const clearHistoryButton = document.querySelector("#clearHistoryButton");
+
+const storageAKey = "dual-spinner-list-a";
+const storageBKey = "dual-spinner-list-b";
+const historyKey = "dual-spinner-history";
+const sampleA = ["Maya", "Owen", "Priya", "Sam", "Jordan", "Nora"];
+const sampleB = ["Gold Prize", "Snack Box", "Movie Ticket", "Coffee", "Mystery Gift", "Bonus Turn"];
+
+let history = readStoredList(historyKey);
+let spinTimer = null;
+
+function readStoredList(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value.filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
+function getList(textarea) {
+  return textarea.value
+    .split(/\r?\n/)
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+}
+
+function setList(textarea, options) {
+  textarea.value = options.join("\n");
+  saveLists();
+  updateCounts();
+}
+
+function saveLists() {
+  localStorage.setItem(storageAKey, JSON.stringify(getList(entriesA)));
+  localStorage.setItem(storageBKey, JSON.stringify(getList(entriesB)));
+}
+
+function saveHistory() {
+  localStorage.setItem(historyKey, JSON.stringify(history));
+}
+
+function updateCounts() {
+  const totalA = getList(entriesA).length;
+  const totalB = getList(entriesB).length;
+  countA.textContent = `${totalA} entr${totalA === 1 ? "y" : "ies"}`;
+  countB.textContent = `${totalB} entr${totalB === 1 ? "y" : "ies"}`;
+  const canDraw = totalA > 0 && totalB > 0;
+  drawButton.disabled = !canDraw;
+  shuffleButton.disabled = !canDraw;
+  dedupeButton.disabled = totalA + totalB < 2;
+}
+
+function renderHistory() {
+  historyList.innerHTML = "";
+  if (history.length === 0) {
+    const empty = document.createElement("li");
+    empty.textContent = "No draws yet";
+    historyList.append(empty);
+    return;
+  }
+
+  history.slice(0, 9).forEach((draw) => {
+    const row = document.createElement("li");
+    row.textContent = draw;
+    historyList.append(row);
+  });
+}
+
+function randomItem(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function addToList(textarea, input) {
+  const value = input.value.trim();
+  if (!value) return;
+  setList(textarea, [...getList(textarea), value]);
+  input.value = "";
+  input.focus();
+}
+
+function shuffleList(items) {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function removeDuplicatesFrom(items) {
+  const seen = new Set();
+  return items.filter((item) => {
+    const key = item.toLocaleLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function resetResult() {
+  clearInterval(spinTimer);
+  resultA.classList.remove("is-spinning");
+  resultB.classList.remove("is-spinning");
+  resultA.textContent = getList(entriesA).length ? "Ready" : "Add entries";
+  resultB.textContent = getList(entriesB).length ? "Ready" : "Add entries";
+  statusPill.textContent = "Ready";
+  updateCounts();
+}
+
+function drawPair() {
+  const listA = getList(entriesA);
+  const listB = getList(entriesB);
+  if (listA.length === 0 || listB.length === 0) {
+    resetResult();
+    statusPill.textContent = "Need both lists";
+    return;
+  }
+
+  drawButton.disabled = true;
+  resultA.classList.add("is-spinning");
+  resultB.classList.add("is-spinning");
+  statusPill.textContent = "Spinning";
+
+  let ticks = 0;
+  clearInterval(spinTimer);
+  spinTimer = setInterval(() => {
+    ticks += 1;
+    resultA.textContent = randomItem(listA);
+    resultB.textContent = randomItem(listB);
+
+    if (ticks >= 22) {
+      clearInterval(spinTimer);
+      const winnerA = randomItem(listA);
+      const winnerB = randomItem(listB);
+      const draw = `${winnerA} + ${winnerB}`;
+      const remainingA = listA.filter((item) => item !== winnerA);
+      const remainingB = listB.filter((item) => item !== winnerB);
+      resultA.textContent = winnerA;
+      resultB.textContent = winnerB;
+      resultA.classList.remove("is-spinning");
+      resultB.classList.remove("is-spinning");
+      statusPill.textContent = "Removed";
+      entriesA.value = remainingA.join("\n");
+      entriesB.value = remainingB.join("\n");
+      history = [draw, ...history.filter((item) => item !== draw)].slice(0, 24);
+      saveLists();
+      saveHistory();
+      renderHistory();
+      updateCounts();
+    }
+  }, 68);
+}
+
+function loadInitialState() {
+  const storedA = readStoredList(storageAKey);
+  const storedB = readStoredList(storageBKey);
+  setList(entriesA, storedA.length ? storedA : sampleA);
+  setList(entriesB, storedB.length ? storedB : sampleB);
+  renderHistory();
+  resetResult();
+}
+
+entriesA.addEventListener("input", () => {
+  saveLists();
+  updateCounts();
+});
+
+entriesB.addEventListener("input", () => {
+  saveLists();
+  updateCounts();
+});
+
+quickAddA.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") addToList(entriesA, quickAddA);
+});
+
+quickAddB.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") addToList(entriesB, quickAddB);
+});
+
+addAButton.addEventListener("click", () => addToList(entriesA, quickAddA));
+addBButton.addEventListener("click", () => addToList(entriesB, quickAddB));
+drawButton.addEventListener("click", drawPair);
+resetButton.addEventListener("click", resetResult);
+
+shuffleButton.addEventListener("click", () => {
+  setList(entriesA, shuffleList(getList(entriesA)));
+  setList(entriesB, shuffleList(getList(entriesB)));
+});
+
+dedupeButton.addEventListener("click", () => {
+  setList(entriesA, removeDuplicatesFrom(getList(entriesA)));
+  setList(entriesB, removeDuplicatesFrom(getList(entriesB)));
+});
+
+sampleButton.addEventListener("click", () => {
+  setList(entriesA, sampleA);
+  setList(entriesB, sampleB);
+  resetResult();
+});
+
+clearAButton.addEventListener("click", () => {
+  setList(entriesA, []);
+  resetResult();
+});
+
+clearBButton.addEventListener("click", () => {
+  setList(entriesB, []);
+  resetResult();
+});
+
+clearAllButton.addEventListener("click", () => {
+  setList(entriesA, []);
+  setList(entriesB, []);
+  resetResult();
+});
+
+clearHistoryButton.addEventListener("click", () => {
+  history = [];
+  saveHistory();
+  renderHistory();
+});
+
+loadInitialState();
+
+    </script>
+  </body>
+</html>
