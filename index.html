@@ -20,8 +20,6 @@
         --teal-dark: #075b56;
         --coral: #e75e50;
         --gold: #f2b631;
-        --plum: #6f5aa7;
-        --leaf: #86b957;
         --shadow: 0 18px 48px rgba(23, 32, 38, 0.14);
         --bg-gradient: radial-gradient(circle at 12% 10%, rgba(242, 182, 49, 0.22), transparent 28%),
                        radial-gradient(circle at 88% 18%, rgba(111, 90, 167, 0.14), transparent 28%),
@@ -51,87 +49,102 @@
       button:disabled { cursor: not-allowed; opacity: 0.55; transform: none; box-shadow: none; }
       .primary { border-color: var(--teal); background: var(--teal); color: #fff; font-weight: 900; }
       
-      .app-shell { width: min(430px, calc(100vw - 18px)); min-height: 100vh; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 12px; align-items: stretch; padding: 9px 0 18px; }
-      .draw-panel, .history-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 14px; }
+      .app-shell { width: min(430px, calc(100vw - 12px)); min-height: 100vh; margin: 0 auto; padding: 9px 0 18px; display: flex; flex-direction: column; gap: 12px; }
+      .draw-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 12px; }
       .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
       .brand-row { display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1; }
       
       .app-logo { flex: 0 0 54px; height: 54px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
       
       h1, h2, p { margin: 0; }
-      h1 { font-size: 1.5rem; line-height: 1.2; font-weight: 900; white-space: nowrap; }
-      h2 { font-size: 0.98rem; }
+      h1 { font-size: 1.4rem; line-height: 1.2; font-weight: 900; }
+      h2 { font-size: 0.95rem; font-weight: 800; margin-bottom: 6px; }
       .brand-row p { color: var(--muted); margin-top: 2px; font-size: 0.8rem; }
-      .right-actions { display: flex; align-items: center; gap: 8px; }
+      .right-actions { display: flex; align-items: center; gap: 6px; }
       
       .settings-btn { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 1.1rem; padding: 0 10px; min-height: 38px; display: grid; place-items: center; }
       .settings-btn.active { border-color: var(--teal); background: rgba(13, 126, 118, 0.08); }
 
-      .settings-drawer { display: none; flex-wrap: wrap; gap: 12px; margin: 4px 0 14px; padding: 12px; border: 1px dashed var(--teal); border-radius: 8px; font-size: 0.88rem; background: var(--paper); animation: fadeIn 0.2s ease; }
+      /* Multi-level Settings Styling အသစ် */
+      .settings-drawer { display: none; flex-direction: column; gap: 10px; margin: 4px 0 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); animation: fadeIn 0.2s ease; }
       .settings-drawer.show { display: flex; }
-      .settings-drawer label { display: flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
-      .settings-drawer select { padding: 4px 8px; border-radius: 6px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
+      
+      /* Setting Tabs Grid */
+      .settings-nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+      .nav-tab-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 54px; padding: 6px 2px; font-size: 0.72rem; font-weight: bold; border-radius: 8px; gap: 4px; background: var(--panel); border: 1px solid var(--line); }
+      .nav-tab-btn span { font-size: 1.1rem; }
+      .nav-tab-btn.active { border-color: var(--teal); background: rgba(13, 126, 118, 0.08); color: var(--teal); }
 
-      .spinner-stage { margin: 8px 0 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+      /* Sub-content panels */
+      .tab-content-panel { display: none; padding: 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); animation: fadeIn 0.15s ease; font-size: 0.88rem; }
+      .tab-content-panel.active { display: block; }
+      .tab-content-panel label { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+      .tab-content-panel select { padding: 6px 10px; border-radius: 6px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); margin-top: 4px; width: 100%; }
+
+      .spinner-stage { margin: 8px 0 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: center; }
       .spinner-stage.single-mode { grid-template-columns: minmax(0, 1fr); }
       .spinner-stage.single-mode .spinner-b, .spinner-stage.single-mode .joiner { display: none; }
 
-      .spinner-card { min-height: 154px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); overflow: hidden; }
-      .spinner-label { padding: 10px; color: #fff; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; }
+      .spinner-card { min-height: 130px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); overflow: hidden; }
+      .spinner-label { padding: 8px; color: #fff; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; }
       .spinner-a .spinner-label { background: var(--teal); }
       .spinner-b .spinner-label { background: var(--coral); }
-      .spinner-window { min-height: 114px; display: grid; place-items: center; padding: 12px; background: repeating-linear-gradient(0deg, rgba(23, 32, 38, 0.04), rgba(23, 32, 38, 0.04) 1px, transparent 1px, transparent 34px); }
-      .spinner-value { max-width: 100%; color: var(--ink); font-size: clamp(1.4rem, 7vw, 2.4rem); font-weight: 900; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+      .spinner-window { min-height: 90px; display: grid; place-items: center; padding: 8px; background: repeating-linear-gradient(0deg, rgba(23, 32, 38, 0.04), rgba(23, 32, 38, 0.04) 1px, transparent 1px, transparent 34px); }
+      .spinner-value { max-width: 100%; color: var(--ink); font-size: clamp(1.1rem, 5vw, 1.8rem); font-weight: 900; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
       .spinner-value.is-spinning { color: var(--teal-dark); animation: pulse 140ms linear infinite; }
-      .joiner { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #10272b; color: #fff; font-size: 1.2rem; font-weight: 900; }
+      .joiner { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #10272b; color: #fff; font-size: 1rem; font-weight: 900; }
 
-      .controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-bottom: 12px; }
-      .lists-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      .controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 12px; }
+      
+      .lists-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
       .lists-grid.single-mode .list-editor:last-child { display: none; }
-      .list-editor { display: grid; gap: 10px; }
+      .lists-grid.single-mode { grid-template-columns: 1fr !important; }
+      
+      .list-editor { display: grid; gap: 6px; content-visibility: auto; }
       .list-header { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-      .list-header span { display: inline-block; margin-top: 3px; font-weight: 800; font-size: 0.85rem; }
-      .quick-add { display: flex; gap: 10px; }
+      .list-header span { display: block; font-weight: 800; font-size: 0.72rem; color: var(--muted); }
+      .list-header button { min-height: 26px; padding: 0 6px; font-size: 0.72rem; border-radius: 6px; }
+      
+      .quick-add { display: flex; gap: 4px; }
+      .quick-add button { min-height: 36px; padding: 0 10px; font-size: 0.8rem; }
 
       input, textarea { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); outline: none; }
-      input:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(13, 126, 118, 0.12); }
-      input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; }
-      textarea { min-height: 118px; resize: vertical; padding: 13px; line-height: 1.5; font-family: monospace; }
+      input:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 126, 118, 0.12); }
+      input { flex: 1; min-width: 0; min-height: 36px; padding: 0 8px; font-size: 0.8rem; }
+      textarea { min-height: 130px; resize: none; padding: 8px; line-height: 1.4; font-family: monospace; font-size: 0.8rem; }
 
-      .utility-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; }
-      .prize-art { display: none; }
-      .history-panel { display: flex; flex-direction: column; }
-      .history-panel h2 { margin-bottom: 12px; }
-      ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; flex: 1; align-content: start; }
-      li { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); padding: 11px 12px; overflow-wrap: anywhere; font-weight: 800; display: flex; flex-direction: column; gap: 4px; }
-      .time-stamp { font-size: 0.72rem; color: var(--muted); font-weight: normal; }
-      .history-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+      .utility-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+      .utility-row button { min-height: 38px; font-size: 0.8rem; padding: 0 6px; }
+
+      /* History inside settings list */
+      ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; max-height: 160px; overflow-y: auto; }
+      li { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); padding: 6px 10px; overflow-wrap: anywhere; font-weight: 800; font-size: 0.78rem; display: flex; flex-direction: column; gap: 2px; }
+      .time-stamp { font-size: 0.65rem; color: var(--muted); font-weight: normal; }
+      .history-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+      .history-top button { min-height: 26px; padding: 0 8px; font-size: 0.7rem; border-radius: 6px; }
 
       .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; place-items: center; backdrop-filter: blur(4px); }
-      .modal-content { background: var(--panel); border: 2px solid var(--teal); padding: 30px; border-radius: 16px; text-align: center; max-width: 400px; width: 90%; box-shadow: var(--shadow); animation: scaleUp 0.3s ease; }
-      .modal-winner { font-size: 1.8rem; font-weight: 900; color: var(--teal); margin: 15px 0; word-break: break-all; line-height: 1.2; }
+      .modal-content { background: var(--panel); border: 2px solid var(--teal); padding: 24px; border-radius: 16px; text-align: center; max-width: 340px; width: 90%; box-shadow: var(--shadow); animation: scaleUp 0.3s ease; }
+      .modal-winner { font-size: 1.5rem; font-weight: 900; color: var(--teal); margin: 15px 0; word-break: break-all; line-height: 1.2; }
 
       @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes scaleUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
       @keyframes pulse { 0% { transform: translateY(-2px); } 100% { transform: translateY(2px); } }
 
-      @media (max-width: 390px) { .topbar { flex-direction: column; align-items: flex-start; } .right-actions { width: 100%; justify-content: space-between; } .controls, .utility-row { grid-template-columns: 1fr; } h1 { white-space: normal; } }
+      @media (max-width: 360px) {
+        h1 { font-size: 1.2rem; }
+        .spinner-value { font-size: 1rem; }
+      }
+      
       @media (min-width: 860px) {
-        .app-shell { width: min(920px, calc(100vw - 36px)); grid-template-columns: minmax(0, 1fr) 270px; gap: 18px; padding: 24px 0; }
-        .draw-panel, .history-panel { padding: 20px; }
-        .lists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .lists-grid.single-mode { grid-template-columns: 1fr; }
-        .prize-art { height: 150px; border-radius: 8px; background: #10272b; position: relative; overflow: hidden; display: block; margin-bottom: 22px; }
-        .ring { position: absolute; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 50%; }
-        .ring-one { width: 180px; height: 180px; left: -50px; top: -50px; }
-        .ring-two { width: 120px; height: 120px; right: -20px; bottom: -20px; }
-        .ball { position: absolute; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 1.6rem; font-weight: 900; box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18); }
-        .ball-a { left: 45px; top: 40px; background: var(--gold); }
-        .ball-b { right: 45px; top: 50px; background: var(--coral); color: #fff; }
+        .app-shell { width: min(600px, calc(100vw - 24px)); }
+        .draw-panel { padding: 20px; }
+        textarea { min-height: 160px; }
       }
     </style>
 
     <main class="app-shell">
+      <!-- Draw Panel -->
       <section class="draw-panel" aria-labelledby="app-title">
         <div class="topbar">
           <div class="brand-row">
@@ -142,33 +155,58 @@
             </div>
           </div>
           <div class="right-actions">
-            <button id="themeToggle" type="button" style="min-height: 38px; font-size: 0.85rem;">🌙 Dark</button>
-            <button id="settingsToggleBtn" class="settings-btn" type="button" title="Settings">⚙️ Setting</button>
+            <button id="themeToggle" type="button" style="min-height: 38px; font-size: 0.8rem;">🌙 Dark</button>
+            <button id="settingsToggleBtn" class="settings-btn" type="button" title="Settings">⚙️</button>
           </div>
         </div>
 
+        <!-- Multi-tab Settings Drawer အသစ် -->
         <div class="settings-drawer" id="settingsDrawer">
-          <label>
-            Mode:
+          <!-- Main Tabs Buttons -->
+          <div class="settings-nav-grid">
+            <button class="nav-tab-btn active" data-tab="tab-mode" type="button"><span>🔄</span>Mode</button>
+            <button class="nav-tab-btn" data-tab="tab-speed" type="button"><span>⚡</span>Speed</button>
+            <button class="nav-tab-btn" data-tab="tab-sound" type="button"><span>🔊</span>Sound</button>
+            <button class="nav-tab-btn" data-tab="tab-history" type="button"><span>📜</span>History</button>
+          </div>
+
+          <!-- Mode Tab Content -->
+          <div class="tab-content-panel active" id="tab-mode">
+            <label for="modeSelect" style="display:block; margin-bottom:8px;">Picker Mode:</label>
             <select id="modeSelect">
               <option value="dual">Dual Spinner (A + B)</option>
               <option value="single">Single Spinner (A Only)</option>
             </select>
-          </label>
-          <label>
-            Speed:
+            <label style="margin-top: 10px;">
+              <input type="checkbox" id="keepEntriesOpt"> Keep after winning
+            </label>
+          </div>
+
+          <!-- Speed Tab Content -->
+          <div class="tab-content-panel" id="tab-speed">
+            <label for="speedSelect">Spinning Speed:</label>
             <select id="speedSelect">
               <option value="fast">Fast (ချက်ချင်းလက်ငင်း)</option>
               <option value="normal" selected>Normal (ပုံမှန်)</option>
               <option value="slow">Slow (ရင်ခုန်စရာ)</option>
             </select>
-          </label>
-          <label>
-            <input type="checkbox" id="keepEntriesOpt"> Keep after winning
-          </label>
-          <label>
-            <input type="checkbox" id="soundOpt" checked> 🔊 Sound
-          </label>
+          </div>
+
+          <!-- Sound Tab Content -->
+          <div class="tab-content-panel" id="tab-sound">
+            <label>
+              <input type="checkbox" id="soundOpt" checked> Enable Sound Effects (🔊)
+            </label>
+          </div>
+
+          <!-- History Tab Content -->
+          <div class="tab-content-panel" id="tab-history">
+            <div class="history-top">
+              <strong>Recent Winners</strong>
+              <button id="clearHistoryButton" type="button">Clear</button>
+            </div>
+            <ol id="historyList"></ol>
+          </div>
         </div>
 
         <div class="spinner-stage" id="spinnerStage" aria-live="polite">
@@ -196,13 +234,13 @@
           <section class="list-editor">
             <div class="list-header">
               <div>
-                <h2 id="list-a-title">Spinner A Entries</h2>
+                <h2>Spinner A</h2>
                 <span id="countA">0 entries</span>
               </div>
               <button id="clearAButton" type="button">Clear</button>
             </div>
             <div class="quick-add">
-              <input id="quickAddA" type="text" autocomplete="off" placeholder="Name or Name, Weight">
+              <input id="quickAddA" type="text" autocomplete="off" placeholder="Name, Wt">
               <button id="addAButton" type="button">Add</button>
             </div>
             <textarea id="entriesA" spellcheck="false" placeholder="Maya&#10;Owen, 3&#10;Priya, 10"></textarea>
@@ -211,39 +249,26 @@
           <section class="list-editor" id="listBEditor">
             <div class="list-header">
               <div>
-                <h2 id="list-b-title">Spinner B Entries</h2>
+                <h2>Spinner B</h2>
                 <span id="countB">0 entries</span>
               </div>
               <button id="clearBButton" type="button">Clear</button>
             </div>
             <div class="quick-add">
-              <input id="quickAddB" type="text" autocomplete="off" placeholder="Prize or Prize, Weight">
+              <input id="quickAddB" type="text" autocomplete="off" placeholder="Prize, Wt">
               <button id="addBButton" type="button">Add</button>
             </div>
-            <textarea id="entriesB" spellcheck="false" placeholder="Gold Prize, 1&#10;Snack Box, 5&#10;Coffee, 10"></textarea>
+            <textarea id="entriesB" spellcheck="false" placeholder="Gold, 1&#10;Snack, 5&#10;Coffee, 10"></textarea>
           </section>
         </div>
 
         <div class="utility-row">
           <button id="shuffleButton" type="button">Shuffle Both</button>
-          <button id="dedupeButton" type="button">Remove Duplicates</button>
+          <button id="dedupeButton" type="button">Remove Dupes</button>
           <button id="sampleButton" type="button">Load Sample</button>
           <button id="clearAllButton" type="button">Clear All</button>
         </div>
       </section>
-
-      <aside class="history-panel">
-        <div class="prize-art" aria-hidden="true">
-          <div class="ring ring-one"></div><div class="ring ring-two"></div>
-          <div class="ball ball-a">🎁</div><div class="ball ball-b">🎉</div>
-        </div>
-        <h2>Draw History</h2>
-        <ol id="historyList"></ol>
-        <div class="history-actions">
-          <button id="exportDocButton" type="button" class="primary">Export to Document</button>
-          <button id="clearHistoryButton" type="button">Clear History</button>
-        </div>
-      </aside>
     </main>
 
     <div id="winnerModal" class="modal">
@@ -306,7 +331,6 @@
       
       const themeToggle = document.querySelector("#themeToggle");
       const keepEntriesOpt = document.querySelector("#keepEntriesOpt");
-      const exportDocButton = document.querySelector("#exportDocButton");
       const winnerModal = document.querySelector("#winnerModal");
       const modalWinnerText = document.querySelector("#modalWinnerText");
       const closeModalButton = document.querySelector("#closeModalButton");
@@ -319,6 +343,8 @@
       
       const settingsToggleBtn = document.querySelector("#settingsToggleBtn");
       const settingsDrawer = document.querySelector("#settingsDrawer");
+      const tabButtons = document.querySelectorAll(".nav-tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-content-panel");
 
       const storageAKey = "wp-list-a";
       const storageBKey = "wp-list-b";
@@ -334,9 +360,22 @@
       try { history = JSON.parse(localStorage.getItem(historyKey) || "[]"); } catch { history = []; }
       let spinTimer = null;
 
+      // Setting Main Button Click Toggle
       settingsToggleBtn.addEventListener("click", () => {
         settingsDrawer.classList.toggle("show");
         settingsToggleBtn.classList.toggle("active");
+      });
+
+      // Settings Tabs Handling (Icon Buttons Clicked)
+      tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabButtons.forEach(b => b.classList.remove("active"));
+          tabPanels.forEach(p => p.classList.remove("active"));
+          
+          btn.classList.add("active");
+          const targetTab = btn.getAttribute("data-tab");
+          document.getElementById(targetTab).classList.add("active");
+        });
       });
 
       modeSelect.addEventListener("change", () => {
@@ -411,10 +450,12 @@
         if (history.length === 0) {
           const empty = document.createElement("li");
           empty.textContent = "No draws yet";
+          empty.style.color = "var(--muted)";
+          empty.style.fontWeight = "normal";
           historyList.append(empty);
           return;
         }
-        history.slice(0, 15).forEach((item) => {
+        history.slice(0, 20).forEach((item) => {
           const row = document.createElement("li");
           const textSpan = document.createElement("div");
           textSpan.textContent = typeof item === 'object' ? item.text : item;
@@ -516,46 +557,6 @@
           }
         }, currentSpeed === 'slow' ? 140 : 80); 
       }
-
-      // လှပသပ်ရပ်သော Layout ဖြင့် Document ထုတ်ပေးသည့် Function
-      exportDocButton.addEventListener("click", () => {
-        if (history.length === 0) { alert("No history to export!"); return; }
-        
-        const now = new Date();
-        const generatedAt = now.toLocaleTimeString() + " " + now.toLocaleDateString();
-
-        let docContent = "**************************************************\n";
-        docContent += "          LUCKY DRAW OFFICIAL REPORT             \n";
-        docContent += "**************************************************\n";
-        docContent += ` Export Date : ${generatedAt}\n`;
-        docContent += ` Total Draws : ${history.length} Records\n`;
-        docContent += "--------------------------------------------------\n\n";
-        docContent += " [ WINNERS LIST ]\n\n";
-        
-        history.forEach((item, index) => {
-          const t = typeof item === 'object' ? item.text : item;
-          const time = typeof item === 'object' ? item.time : "";
-          
-          // အမှတ်စဉ်ကို ဂဏန်းနှစ်လုံးညှိသည် (ဥပမာ- 01, 02)
-          const order = String(index + 1).padStart(2, '0');
-          
-          docContent += `  » ID: ${order} | Winner: ${t}\n`;
-          docContent += `    Draw Time: ${time}\n`;
-          docContent += "  .-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-\n";
-        });
-        
-        docContent += "\n**************************************************\n";
-        docContent += "          Thank you for using Kyar Phyu           \n";
-        docContent += "**************************************************\n";
-        
-        const blob = new Blob([docContent], { type: "text/plain;charset=utf-8" });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.setAttribute("download", "LUCKY_DRAW_REPORT.txt");
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      });
 
       themeToggle.addEventListener("click", () => {
         const currentTheme = document.documentElement.getAttribute("data-theme");
