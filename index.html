@@ -58,24 +58,22 @@
       
       h1, h2, p { margin: 0; }
       h1 { font-size: 1.4rem; line-height: 1.2; font-weight: 900; }
-      h2 { font-size: 0.95rem; font-weight: 800; margin-bottom: 6px; }
+      h2 { font-size: 0.95rem; font-weight: 800; margin-bottom: 2px; }
       .brand-row p { color: var(--muted); margin-top: 2px; font-size: 0.8rem; }
       .right-actions { display: flex; align-items: center; gap: 6px; }
       
       .settings-btn { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 1.1rem; padding: 0 10px; min-height: 38px; display: grid; place-items: center; }
       .settings-btn.active { border-color: var(--teal); background: rgba(13, 126, 118, 0.08); }
 
-      /* Multi-level Settings Styling အသစ် */
+      /* Multi-level Settings Styling */
       .settings-drawer { display: none; flex-direction: column; gap: 10px; margin: 4px 0 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); animation: fadeIn 0.2s ease; }
       .settings-drawer.show { display: flex; }
       
-      /* Setting Tabs Grid */
       .settings-nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
       .nav-tab-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 54px; padding: 6px 2px; font-size: 0.72rem; font-weight: bold; border-radius: 8px; gap: 4px; background: var(--panel); border: 1px solid var(--line); }
       .nav-tab-btn span { font-size: 1.1rem; }
       .nav-tab-btn.active { border-color: var(--teal); background: rgba(13, 126, 118, 0.08); color: var(--teal); }
 
-      /* Sub-content panels */
       .tab-content-panel { display: none; padding: 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); animation: fadeIn 0.15s ease; font-size: 0.88rem; }
       .tab-content-panel.active { display: block; }
       .tab-content-panel label { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
@@ -101,22 +99,24 @@
       .lists-grid.single-mode { grid-template-columns: 1fr !important; }
       
       .list-editor { display: grid; gap: 6px; content-visibility: auto; }
-      .list-header { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
-      .list-header span { display: block; font-weight: 800; font-size: 0.72rem; color: var(--muted); }
-      .list-header button { min-height: 26px; padding: 0 6px; font-size: 0.72rem; border-radius: 6px; }
+      .list-header { display: flex; flex-direction: column; align-items: flex-start; color: var(--muted); }
+      .list-header span { display: block; font-weight: 800; font-size: 0.72rem; color: var(--muted); margin-bottom: 2px; }
       
-      .quick-add { display: flex; gap: 4px; }
-      .quick-add button { min-height: 36px; padding: 0 10px; font-size: 0.8rem; }
+      /* Input Layout ကို အပြည့်ပြင်ဆင်သည် */
+      .quick-add { width: 100%; }
+      .quick-add input { width: 100%; min-height: 36px; padding: 0 8px; font-size: 0.8rem; }
+
+      /* အောက်ခြေ Add နှင့် Clear ခလုတ်တွဲ Layout အသစ် */
+      .action-row { display: grid; grid-template-columns: 2fr 1fr; gap: 4px; width: 100%; }
+      .action-row button { min-height: 34px; padding: 0 4px; font-size: 0.78rem; border-radius: 6px; font-weight: bold; }
 
       input, textarea { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); outline: none; }
       input:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 126, 118, 0.12); }
-      input { flex: 1; min-width: 0; min-height: 36px; padding: 0 8px; font-size: 0.8rem; }
-      textarea { min-height: 130px; resize: none; padding: 8px; line-height: 1.4; font-family: monospace; font-size: 0.8rem; }
+      textarea { min-height: 120px; resize: none; padding: 8px; line-height: 1.4; font-family: monospace; font-size: 0.8rem; width: 100%; }
 
       .utility-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
       .utility-row button { min-height: 38px; font-size: 0.8rem; padding: 0 6px; }
 
-      /* History inside settings list */
       ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; max-height: 160px; overflow-y: auto; }
       li { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); padding: 6px 10px; overflow-wrap: anywhere; font-weight: 800; font-size: 0.78rem; display: flex; flex-direction: column; gap: 2px; }
       .time-stamp { font-size: 0.65rem; color: var(--muted); font-weight: normal; }
@@ -160,9 +160,8 @@
           </div>
         </div>
 
-        <!-- Multi-tab Settings Drawer အသစ် -->
+        <!-- Multi-tab Settings Drawer -->
         <div class="settings-drawer" id="settingsDrawer">
-          <!-- Main Tabs Buttons -->
           <div class="settings-nav-grid">
             <button class="nav-tab-btn active" data-tab="tab-mode" type="button"><span>🔄</span>Mode</button>
             <button class="nav-tab-btn" data-tab="tab-speed" type="button"><span>⚡</span>Speed</button>
@@ -170,7 +169,6 @@
             <button class="nav-tab-btn" data-tab="tab-history" type="button"><span>📜</span>History</button>
           </div>
 
-          <!-- Mode Tab Content -->
           <div class="tab-content-panel active" id="tab-mode">
             <label for="modeSelect" style="display:block; margin-bottom:8px;">Picker Mode:</label>
             <select id="modeSelect">
@@ -182,7 +180,6 @@
             </label>
           </div>
 
-          <!-- Speed Tab Content -->
           <div class="tab-content-panel" id="tab-speed">
             <label for="speedSelect">Spinning Speed:</label>
             <select id="speedSelect">
@@ -192,14 +189,12 @@
             </select>
           </div>
 
-          <!-- Sound Tab Content -->
           <div class="tab-content-panel" id="tab-sound">
             <label>
               <input type="checkbox" id="soundOpt" checked> Enable Sound Effects (🔊)
             </label>
           </div>
 
-          <!-- History Tab Content -->
           <div class="tab-content-panel" id="tab-history">
             <div class="history-top">
               <strong>Recent Winners</strong>
@@ -231,34 +226,36 @@
         </div>
 
         <div class="lists-grid" id="listsGrid">
+          <!-- Spinner A Section -->
           <section class="list-editor">
             <div class="list-header">
-              <div>
-                <h2>Spinner A</h2>
-                <span id="countA">0 entries</span>
-              </div>
-              <button id="clearAButton" type="button">Clear</button>
+              <h2>Spinner A</h2>
+              <span id="countA">0 entries</span>
             </div>
             <div class="quick-add">
               <input id="quickAddA" type="text" autocomplete="off" placeholder="Name, Wt">
-              <button id="addAButton" type="button">Add</button>
             </div>
             <textarea id="entriesA" spellcheck="false" placeholder="Maya&#10;Owen, 3&#10;Priya, 10"></textarea>
+            <div class="action-row">
+              <button id="addAButton" class="primary" type="button">Add</button>
+              <button id="clearAButton" type="button">Clear</button>
+            </div>
           </section>
 
+          <!-- Spinner B Section -->
           <section class="list-editor" id="listBEditor">
             <div class="list-header">
-              <div>
-                <h2>Spinner B</h2>
-                <span id="countB">0 entries</span>
-              </div>
-              <button id="clearBButton" type="button">Clear</button>
+              <h2>Spinner B</h2>
+              <span id="countB">0 entries</span>
             </div>
             <div class="quick-add">
               <input id="quickAddB" type="text" autocomplete="off" placeholder="Prize, Wt">
-              <button id="addBButton" type="button">Add</button>
             </div>
             <textarea id="entriesB" spellcheck="false" placeholder="Gold, 1&#10;Snack, 5&#10;Coffee, 10"></textarea>
+            <div class="action-row">
+              <button id="addBButton" class="primary" type="button">Add</button>
+              <button id="clearBButton" type="button">Clear</button>
+            </div>
           </section>
         </div>
 
@@ -360,13 +357,11 @@
       try { history = JSON.parse(localStorage.getItem(historyKey) || "[]"); } catch { history = []; }
       let spinTimer = null;
 
-      // Setting Main Button Click Toggle
       settingsToggleBtn.addEventListener("click", () => {
         settingsDrawer.classList.toggle("show");
         settingsToggleBtn.classList.toggle("active");
       });
 
-      // Settings Tabs Handling (Icon Buttons Clicked)
       tabButtons.forEach(btn => {
         btn.addEventListener("click", () => {
           tabButtons.forEach(b => b.classList.remove("active"));
